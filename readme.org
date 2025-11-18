@@ -17,4 +17,3 @@ mv emacs-config .emacs.d/
 git clone https://github.com/segfaulted67/emacs-config.git ~/ 
 mv emacs-config .emacs.d/
 #+END_SRC
-
