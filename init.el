@@ -10,8 +10,9 @@
 (tool-bar-mode 0)
 (tooltip-mode 0)
 (menu-bar-mode 0)
+(global-visual-line-mode 1)
 
-(set-face-attribute 'default nil :font "CaskaydiaCove NF" :height 110)
+(set-face-attribute 'default nil :font "CaskaydiaCove NF" :height 145)
 
 (setq make-backup-files nil)  ;; stop creating backup~ files
 
@@ -82,6 +83,13 @@
 (define-key evil-insert-state-map (kbd "TAB") 'my-global-insert-tab)
 (electric-indent-mode 1)
 
+
+(use-package evil-collection
+  :after evil
+  :ensure t
+  :config
+  (evil-collection-init))
+
 ;; which key
 (use-package which-key
   :config
@@ -137,17 +145,26 @@
 ;; colorscheme
 (use-package ir-black-theme
   :ensure t)
-(load-theme 'ir-black t)
 
-;; vterm
-(use-package vterm
+(use-package doom-themes
   :ensure t
-  :commands vterm
+  :custom
+  ;; Global settings (defaults)
+  (doom-themes-enable-bold t)   ; if nil, bold is universally disabled
+  (doom-themes-enable-italic t) ; if nil, italics is universally disabled
+  ;; for treemacs users
+  ;; (doom-themes-treemacs-theme "doom-atom") ; use "doom-colors" for less minimal icon theme
+  (doom-themes-treemacs-theme "doom-colors") ; use "doom-colors" for less minimal icon theme
   :config
-  (setq vterm-max-scrollback 10000))  ;; optional, keep more scrollback
-(global-set-key (kbd "C-c t") 'vterm)
-(setq vterm-shell "/bin/zsh")
-(setq vterm-term-environment-variable "xterm-256color")
+
+  ;; Enable custom neotree theme (nerd-icons must be installed!)
+  (doom-themes-neotree-config)
+  ;; or for treemacs users
+  (doom-themes-treemacs-config)
+  ;; Corrects (and improves) org-mode's native fontification.
+  (doom-themes-org-config))
+
+(load-theme 'doom-one t)
 
 ;; Set leader key
 (use-package general
@@ -264,13 +281,46 @@
   ;; per mode with `ligature-mode'.
   (global-ligature-mode t))
 
+;; treemacs
+(use-package treemacs
+  :ensure t
+  :init
+    (with-eval-after-load 'winum
+      (define-key winum-keymap (kbd "M-0") #'treemacs-select-window))
+  :bind
+  (:map global-map
+        ("M-0"       . treemacs-select-window)
+        ("C-x t 1"   . treemacs-delete-other-windows)
+        ("C-x t t"   . treemacs)
+        ("C-x t d"   . treemacs-select-directory)
+        ("C-x t B"   . treemacs-bookmark)
+        ("C-x t C-t" . treemacs-find-file)
+        ("C-x t M-t" . treemacs-find-tag)))
+
+(use-package treemacs-evil
+  :after (treemacs evil)
+  :ensure t)
+
+(use-package treemacs-projectile
+  :after (treemacs projectile)
+  :ensure t)
+
+(use-package treemacs-icons-dired
+  :hook (dired-mode . treemacs-icons-dired-enable-once)
+  :ensure t)
+
+
+;; (treemacs-start-on-boot)
+
+;; nyan-mpde
 (use-package nyan-mode
   :ensure t
   :config
   (nyan-mode 1)
   (setq nyan-animate-nyancat t)  
-  (setq nyan-bar-length 15))
+  (setq nyan-bar-length 25))
 
+;; dashboard
 (use-package dashboard
   :ensure t
   :config
@@ -285,3 +335,4 @@
 (setq dashboard-icon-type 'all-the-icons)  ; use `all-the-icons' package
 (setq dashboard-display-icons-p t)     ; display icons on both GUI and terminal
 (setq dashboard-icon-type 'nerd-icons) ; use `nerd-icons' package
+
