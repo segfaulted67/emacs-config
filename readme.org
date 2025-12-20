@@ -3,10 +3,6 @@
 - [[./screenshots/scratch.png]]
 - [[./screenshots/emacs-config.png]]
 
-* Emacs Configuration Overview
-
-This Emacs configuration focuses on a clean UI, Vim-style editing, modern completion frameworks, and enhanced project/org workflows.
-
 ** Installation
 #+BEGIN_SRC bash
 #for codeberg
