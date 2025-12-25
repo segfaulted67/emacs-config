@@ -8,4 +8,5 @@
   (define-key evil-visual-state-map (kbd "M-k") 'move-text-up)
   (move-text-default-bindings))
 
+
 (provide 'init-move-text)

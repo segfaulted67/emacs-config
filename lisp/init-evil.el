@@ -29,10 +29,16 @@
   :config
   (global-evil-surround-mode 1))
 
-;; (use-package evil-mc
-;;   :ensure t
-;;   :config
-;;   (global-evil-mc-mode 1))
+(use-package evil-mc
+  :ensure t
+  :config
+	(define-key evil-normal-state-map (kbd "C-n") 'evil-mc-make-and-goto-next-match)
+	(define-key evil-normal-state-map (kbd "C-p") 'evil-mc-make-and-goto-prev-match)
+	(define-key evil-normal-state-map (kbd "g m a") 'evil-mc-make-all-cursors)
+	(define-key evil-normal-state-map (kbd "g m u") 'evil-mc-undo-cursors)
+	(define-key evil-normal-state-map (kbd "g m U") 'evil-mc-undo-all-cursors)
+
+  (global-evil-mc-mode 1))
 
 (use-package iedit)
 

@@ -16,11 +16,6 @@
   :config
   (ivy-mode 1))
 
-(use-package ivy-prescient
-  :after ivy
-  :config
-  (ivy-prescient-mode 1))
-
 ;; ivy-rch
 (use-package ivy-rich
   :after counsel
