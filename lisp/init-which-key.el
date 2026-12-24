@@ -1,4 +1,5 @@
-;; which key
+;; -*- lexical-binding: t; -*-
+
 (use-package which-key
   :config
 	(setq which-key-idle-delay 0.1)

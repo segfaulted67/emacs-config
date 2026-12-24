@@ -1,4 +1,5 @@
-;; Add extensions
+;; -*- lexical-binding: t; -*-
+
 (use-package cape
   ;; Bind prefix keymap providing all Cape commands under a mnemonic key.
   ;; Press C-c p ? to for help.

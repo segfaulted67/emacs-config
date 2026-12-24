@@ -1,4 +1,4 @@
-
+;; -*- lexical-binding: t; -*-
 (use-package ligature
   :config
   (ligature-set-ligatures 't '("www"))

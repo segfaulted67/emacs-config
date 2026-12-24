@@ -1,3 +1,5 @@
+;; -*- lexical-binding: t; -*-
+
 (use-package corfu
   ;; Optional customizations
   :custom
@@ -19,18 +21,18 @@
   ;; Capfs and Dabbrev can be used globally (M-/).  See also the customization
   ;; variable `global-corfu-modes' to exclude certain modes.
   (global-corfu-mode)
-	
+
 
   ;; Enable optional extension modes:
-  ;; (corfu-history-mode)
-  ;; (corfu-popupinfo-mode)
+  (corfu-history-mode)
+  (corfu-popupinfo-mode)
   )
 
 ;; A few more useful configurations...
 (use-package emacs
   :custom
   ;; TAB cycle if there are only few candidates
-  ;; (completion-cycle-threshold 3)
+  (completion-cycle-threshold 3)
 
   ;; Enable indentation+completion using the TAB key.
   ;; `completion-at-point' is often bound to M-TAB.

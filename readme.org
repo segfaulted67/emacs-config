@@ -1,16 +1,16 @@
 #+Title: Emacs Config
 
 * Screenshot
-- [[./screenshots/scratch.png]]
-- [[./screenshots/emacs-config.png]]
+[[./screenshots/scratch.png]]
+[[./screenshots/emacs-config.png]]
 
 ** Installation
 #+BEGIN_SRC bash
 #for codeberg
-git clone https://codeberg.org/segfaulted67/emacs-config.git ~/ 
+git clone https://codeberg.org/segfaulted67/emacs-config.git ~/
 mv emacs-config .emacs.d/
 
 #for github
-git clone https://github.com/segfaulted67/emacs-config.git ~/ 
+git clone https://github.com/segfaulted67/emacs-config.git ~/
 mv emacs-config .emacs.d/
 #+END_SRC
